@@ -15,6 +15,10 @@ import "../styles/globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: {
+    yandex: "276362d20ce01790",
+    google: "s6m9AKYDPtxV1PWxUoqwO7xaldzi8JcPCNpp7l-QcWI",
+  },
   title: {
     default: `Инженерные системы под ключ — ${company.name}`,
     template: `%s — ${company.name}`,

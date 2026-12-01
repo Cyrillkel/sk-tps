@@ -7,7 +7,7 @@ import { ArrowUpRightIcon, Breadcrumbs, Container } from "@/shared/ui";
 import { HomeFeedback } from "@/widgets/home-feedback";
 import { HomeServices } from "@/widgets/home-services";
 
-export const metadata = pageMetadata({ title: "Инженерные и технологические системы", description: "Монтаж, ремонт и обслуживание промышленных систем, технологических трубопроводов, электроснабжения и теплоизоляции в Калужской, Тульской и Московской областях.", path: "/seti/" });
+export const metadata = pageMetadata({ title: "Промышленные инженерные системы — монтаж и обслуживание", description: "Монтаж, ремонт и обслуживание промышленных систем, технологических трубопроводов, электроснабжения и теплоизоляции в Калужской, Тульской и Московской областях.", path: "/seti/", absoluteTitle: true });
 
 export function ServicesPage() {
   return (

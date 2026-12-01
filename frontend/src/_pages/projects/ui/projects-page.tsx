@@ -3,7 +3,7 @@ import { pageMetadata } from "@/shared/lib";
 import { Breadcrumbs, CardCarousel, Container } from "@/shared/ui";
 import { HomeFeedback } from "@/widgets/home-feedback";
 
-export const metadata = pageMetadata({ title: "Выполненные работы по монтажу инженерных сетей — Техпромстрой", description: "Фотографии наших объектов: отопление, водоснабжение, электроснабжение и технологические трубопроводы. Примеры нового монтажа, ремонта и реконструкции инженерных сетей предприятий.", path: "/proekty/", absoluteTitle: true });
+export const metadata = pageMetadata({ title: "Выполненные работы по промышленному монтажу — Техпромстрой", description: "Объекты Техпромстроя: реконструкция трубопроводов, монтаж тепловых сетей и электрооборудования на предприятиях. Фотографии объектов и состав выполненных работ.", path: "/proekty/", absoluteTitle: true });
 
 export function ProjectsPage() {
   return (
