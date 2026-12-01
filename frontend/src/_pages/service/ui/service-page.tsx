@@ -29,7 +29,13 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   if (!service) notFound();
 
   const content = serviceContent[service.slug];
-  return pageMetadata({ title: service.title, description: content.lead, path: `/${service.slug}/`, image: content.image });
+  const title = content.seo?.title ?? service.title;
+  const description = content.seo?.description ?? content.lead;
+
+  return {
+    ...pageMetadata({ title, description, path: `/${service.slug}/`, image: content.image }),
+    ...(content.seo ? { title: { absolute: title } } : {}),
+  };
 }
 
 export async function ServicePage({ params }: ServicePageProps) {

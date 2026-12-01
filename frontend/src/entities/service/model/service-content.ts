@@ -3,6 +3,11 @@ import type { services } from "./services";
 export type Service = (typeof services)[number];
 export type ServiceSlug = Service["slug"];
 export type ServiceContent = {
+  seo?: {
+    /** Complete title, including the company brand. */
+    title: string;
+    description: string;
+  };
   lead: string;
   paragraphs: readonly string[];
   image: string;
@@ -16,6 +21,10 @@ export type ServiceContent = {
 /** Service scope is based on https://sk-tps.ru/seti. No prices or completion times are invented. */
 export const serviceContent: Record<ServiceSlug, ServiceContent> = {
   "promyshlennye-sistemy": {
+    seo: {
+      title: "Промышленный монтаж инженерных систем предприятий | Техпромстрой",
+      description: "Монтаж, ремонт и реконструкция инженерных систем предприятий: отопление, водоснабжение, канализация. Работы по проекту заказчика в Калужской, Тульской и Московской областях",
+    },
     lead: "Монтаж, ремонт и реконструкция отопления, водоснабжения и канализации на предприятиях и коммерческих объектах.",
     paragraphs: ["Работаем с инженерными сетями, от которых зависит эксплуатация объекта: подачей тепла и воды, отведением стоков. Выполняем новый монтаж и реконструкцию действующих систем по проектной документации заказчика.", "Объём работ определяем после обсуждения задачи и осмотра объекта. Согласуем материалы, смету и порядок выполнения, затем сдаём выполненные работы по акту."],
     image: "/images/services/industrial.webp", imageAlt: "Инженерные системы промышленного объекта",
