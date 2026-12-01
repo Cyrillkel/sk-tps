@@ -23,10 +23,10 @@ export function ServiceDetails({ service }: { service: Service }) {
           <div className="detail-hero-grid">
             <div>
               <p className="section-eyebrow">Инженерные и технологические системы</p>
-              <h1 id="service-title" className="detail-title">{service.title}</h1>
+              <h1 id="service-title" className="detail-title">{content.heading ?? service.title}</h1>
               <p className="detail-lead">{content.lead}</p>
               <a href="#feedback" className="button-brand mt-7 min-h-14 gap-7 px-7 text-sm">Обсудить задачу <ArrowUpRightIcon className="size-5" /></a>
-              <p className="mt-5 max-w-lg text-xs leading-relaxed text-muted">{company.region}. Работаем по готовой проектной документации заказчика.</p>
+              <p className="mt-5 max-w-lg text-xs leading-relaxed text-muted">Работаем по готовой проектной документации заказчика.</p>
             </div>
             <div className="detail-hero-photo relative overflow-hidden rounded-2xl bg-service-card">
               <ImageWithSkeleton src={cover?.src ?? content.image} alt={cover?.alt ?? content.imageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" loading="eager" fetchPriority="high" className="object-cover" skeletonClassName="skeleton-on-dark" />
@@ -40,7 +40,7 @@ export function ServiceDetails({ service }: { service: Service }) {
       <section className="detail-section" aria-labelledby="service-scope-title">
         <Container>
           <div className="detail-section-heading">
-            <h2 id="service-scope-title" className="section-title">Состав работ</h2>
+            <h2 id="service-scope-title" className="section-title">{content.scopeTitle ?? "Состав работ"}</h2>
             <div className="max-w-2xl space-y-4 text-sm leading-[1.8] text-muted sm:text-base">{content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
           </div>
           <div className="scope-grid" data-count={content.scope.length}>

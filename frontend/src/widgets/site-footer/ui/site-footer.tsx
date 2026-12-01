@@ -35,7 +35,7 @@ export function SiteFooter() {
               <Image src="/brand/logo-dark.svg" width={1636} height={252} alt={`СК ${company.name}`} className="h-9 w-auto" />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-service-muted">
-              Монтаж, ремонт и обслуживание инженерных и технологических систем. {company.region}.
+              Монтаж, ремонт и обслуживание инженерных и технологических систем по проекту заказчика.
             </p>
             <ul className="flex items-center gap-3">
               {messengers.map(({ href, label, Icon }) => (

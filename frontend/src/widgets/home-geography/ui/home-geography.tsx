@@ -14,7 +14,7 @@ export function HomeGeography({ currentCitySlug }: { currentCitySlug?: string } 
             <p className="section-eyebrow">География работ</p>
             <h2 id="geography-title" className="section-title">Инженерные системы<br /><span className="text-accent">в вашем городе</span></h2>
           </div>
-          <p className="max-w-lg text-sm leading-relaxed text-muted sm:text-base">Работаем на промышленных и коммерческих объектах Калужской, Тульской и Московской областей. Обсудим задачу и согласуем выезд специалиста.</p>
+          <p className="max-w-lg text-sm leading-relaxed text-muted sm:text-base">Работаем на промышленных и коммерческих объектах. Обсудим задачу и согласуем выезд специалиста.</p>
         </div>
         <div className="geography-regions">
           {workRegions.map((region) => (

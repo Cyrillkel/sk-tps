@@ -13,12 +13,12 @@ import { HomeReviews } from "@/widgets/home-reviews";
 import { HomeServices } from "@/widgets/home-services";
 import { pageMetadata } from "@/shared/lib";
 
-export const metadata = pageMetadata({ title: "Монтаж и обслуживание инженерных систем", description: "Инженерные и технологические системы предприятий: монтаж, ремонт, реконструкция и обслуживание в Калужской, Тульской и Московской областях. Техпромстрой.", path: "/", image: "/images/hero.webp" });
+export const metadata = pageMetadata({ title: "Монтаж технологических систем предприятий — Техпромстрой", description: "Промышленный монтаж инженерных систем: отопление, водоснабжение, электроснабжение. Работаем по проекту заказчика на промышленных и коммерческих объектах, согласуем смету до работ, сдаём по акту.", path: "/", image: "/images/hero.webp", absoluteTitle: true });
 
 export function HomePage() {
   return (
     <>
-      <HomeHero />
+      <HomeHero title="Инженерные и технологические системы предприятий" />
       <HomeServices />
       <HomeProjects />
       <HomeAbout />

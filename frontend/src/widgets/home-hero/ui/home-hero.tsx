@@ -61,7 +61,7 @@ export function HomeHero({ title, description, location, actionHref = "/contacts
                 Запросить КП <ArrowRightIcon className="size-5" />
               </Link>
               <p className="border-l border-hero-border pl-4 text-xs leading-relaxed text-hero-muted">
-                {location ?? <>Работаем в Калужской, Тульской<br />и Московской областях</>}
+                {location ?? <>Промышленные<br />и коммерческие объекты</>}
               </p>
             </div>
           </div>
@@ -101,7 +101,7 @@ export function HomeHero({ title, description, location, actionHref = "/contacts
           </dl>
         </div>
         <p className="sr-only">
-          {company.name}. {company.region}.
+          {company.legalName}. Бренд «{company.name}».
         </p>
       </Container>
     </section>

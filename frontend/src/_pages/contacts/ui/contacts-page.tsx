@@ -7,7 +7,7 @@ import { ArrowUpRightIcon, Breadcrumbs, Container, MailIcon, MaxIcon, PhoneIcon,
 
 import styles from "./contacts-page.module.css";
 
-export const metadata = pageMetadata({ title: "Контакты", description: `Контакты компании «${company.name}». ${company.region}. Телефон: ${company.phone}.`, path: "/contacts/" });
+export const metadata = pageMetadata({ title: "Контакты подрядчика по промышленному монтажу — Техпромстрой", description: "Телефон +7 (484) 397-23-20, почта info@sk-tps.ru и форма заявки. Обсудим работы на вашем объекте, документацию заказчика и условия выезда. Адрес и реквизиты ООО СК «ТПС» — на странице.", path: "/contacts/", absoluteTitle: true });
 
 const messengers = [
   { href: company.whatsapp, label: "WhatsApp", Icon: WhatsAppIcon },
@@ -23,7 +23,7 @@ export function ContactsPage() {
         <header className={styles.heading}>
           <div>
             <p className="section-eyebrow">СК Техпромстрой</p>
-            <h1 className={styles.title}>Контакты</h1>
+            <h1 className={styles.title}>Связаться с монтажной компанией «Техпромстрой»</h1>
           </div>
           <p className={styles.lead}>От первого вопроса до работ на объекте — обсудим вашу задачу, состав работ и условия выезда.</p>
         </header>

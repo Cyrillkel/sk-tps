@@ -1,5 +1,5 @@
 
-import { company, companyAdvantages } from "@/entities/company";
+import { companyAdvantages } from "@/entities/company";
 import { BoltIcon, CertificateIcon, ClockIcon, Container, ImageWithSkeleton, KeyIcon, ShieldCheckIcon, VanIcon } from "@/shared/ui";
 
 const advantageIcons = {
@@ -39,8 +39,8 @@ export function HomeAdvantages() {
             />
             <div className="advantages-photo-shade absolute inset-0" aria-hidden="true" />
             <figcaption className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-              <span className="block text-xs font-semibold tracking-[0.18em] text-service-muted uppercase">Регион работ</span>
-              <span className="mt-2 block text-xl leading-snug font-semibold text-service-foreground sm:text-2xl">{company.region}</span>
+              <span className="block text-xs font-semibold tracking-[0.18em] text-service-muted uppercase">Основа монтажа</span>
+              <span className="mt-2 block text-xl leading-snug font-semibold text-service-foreground sm:text-2xl">Проект заказчика</span>
             </figcaption>
           </figure>
 
