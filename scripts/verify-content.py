@@ -191,7 +191,8 @@ def verify_build(projects, service_slugs):
     require("about" in pages["/"].section_ids, "Missing homepage company section")
     for path in ("/", "/seti/"):
         require("services" in pages[path].section_ids, f"Missing services section: {path}")
-    shared_sections = [section for section in pages["/"].section_ids if section not in {"projects", "about", "services"}]
+        require("industrial-services" in pages[path].section_ids, f"Missing industrial services section: {path}")
+    shared_sections = [section for section in pages["/"].section_ids if section not in {"projects", "about", "services", "industrial-services"}]
     detail_paths = [f"/{slug}/" for slug in service_slugs] + [f"/{project['slug']}/" for project in projects]
     for path in detail_paths:
         page = pages[path]
@@ -215,7 +216,7 @@ def verify_build(projects, service_slugs):
     require(len(re.findall(r'<li\b', geography[0])) == 28, "Missing city names")
     require(set(re.findall(r'href="(/uslugi-[^\"]+/)"', geography[0])) == set(city_paths), "Geography must link to every published city")
     city_descriptions = []
-    city_sections = [section for section in pages["/"].section_ids if section != "projects"]
+    city_sections = [section for section in pages["/"].section_ids if section not in {"projects", "industrial-services"}]
     for path in city_paths:
         page = pages[path]
         require([section for section in page.section_ids if section in city_sections] == city_sections, f"Missing or repeated company sections on city page: {path}")
