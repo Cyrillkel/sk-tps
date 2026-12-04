@@ -108,6 +108,10 @@
   .catalog-anchor { display: inline-flex; min-height: 44px; align-items: center; border: 1px solid var(--color-border); border-radius: 999px; padding: 10px 18px; color: var(--color-primary); font-size: 13px; font-weight: 600; }
   .catalog-anchor:hover { border-color: var(--color-accent); color: var(--color-accent); }
 
+  @media (max-width: 359px) {
+    .detail-title { font-size: 1.75rem; }
+  }
+
   .home-geography { border-top: 1px solid var(--color-border); background: radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--color-cyan) 7%, transparent), transparent 65%); }
   .geography-regions { display: grid; gap: 16px; }
   .geography-region { position: relative; overflow: hidden; border: 1px solid var(--color-border); border-top: 3px solid var(--color-accent); border-radius: 0 0 16px 16px; padding: 24px; background: var(--color-surface); }
