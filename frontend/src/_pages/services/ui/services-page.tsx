@@ -6,6 +6,7 @@ import { pageMetadata } from "@/shared/lib";
 import { Breadcrumbs, Container } from "@/shared/ui";
 import { HomeFeedback } from "@/widgets/home-feedback";
 import { HomeServices } from "@/widgets/home-services";
+import { IndustrialServices } from "@/widgets/industrial-services";
 
 export const metadata = pageMetadata({ title: "Инженерные и технологические системы: услуги Техпромстрой", description: "Промышленные инженерные системы, технологические трубопроводы, электромонтажные и теплоизоляционные работы, комплексное сервисное обслуживание. Монтаж по проекту заказчика.", path: "/seti/", absoluteTitle: true });
 
@@ -20,6 +21,7 @@ export function ServicesPage() {
           <p className="detail-lead max-w-3xl">Монтаж, ремонт и реконструкция систем предприятий и коммерческих объектов. {company.region}.</p>
         </Container>
       </section>
+      <IndustrialServices />
       <HomeServices />
       <section className="detail-section border-t border-border" aria-labelledby="service-types-title">
         <Container>

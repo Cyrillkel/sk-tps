@@ -45,7 +45,7 @@ export function ServiceDetails({ service }: { service: Service }) {
           </div>
           <div className="scope-grid" data-count={content.scope.length}>
             {content.scope.map((section) => (
-              <article key={section.title} className="scope-card">
+              <article key={section.title} id={section.id} className="scope-card scroll-mt-32">
                 <h3 className="text-xl font-semibold tracking-tight text-primary">{section.title}</h3>
                 <ul className="detail-list mt-5">{section.items.map((item) => <li key={item}>{item}</li>)}</ul>
               </article>
