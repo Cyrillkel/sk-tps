@@ -1,13 +1,13 @@
 import Link from "next/link";
 
 import { company } from "@/entities/company";
-import { navigationServices, services } from "@/entities/service";
+import { navigationServices, serviceContent, services } from "@/entities/service";
 import { pageMetadata } from "@/shared/lib";
-import { ArrowUpRightIcon, Breadcrumbs, Container } from "@/shared/ui";
+import { Breadcrumbs, Container } from "@/shared/ui";
 import { HomeFeedback } from "@/widgets/home-feedback";
 import { HomeServices } from "@/widgets/home-services";
 
-export const metadata = pageMetadata({ title: "Промышленные инженерные системы — монтаж и обслуживание", description: "Монтаж, ремонт и обслуживание промышленных систем, технологических трубопроводов, электроснабжения и теплоизоляции в Калужской, Тульской и Московской областях.", path: "/seti/", absoluteTitle: true });
+export const metadata = pageMetadata({ title: "Инженерные и технологические системы: услуги Техпромстрой", description: "Промышленные инженерные системы, технологические трубопроводы, электромонтажные и теплоизоляционные работы, комплексное сервисное обслуживание. Монтаж по проекту заказчика.", path: "/seti/", absoluteTitle: true });
 
 export function ServicesPage() {
   return (
@@ -23,8 +23,34 @@ export function ServicesPage() {
       <HomeServices />
       <section className="detail-section border-t border-border" aria-labelledby="service-types-title">
         <Container>
-          <h2 id="service-types-title" className="section-title mb-8">Отдельные виды работ</h2>
-          <ul className="related-services">{services.filter((service) => !navigationServices.some((item) => item.slug === service.slug)).map((service) => <li key={service.slug}><Link href={`/${service.slug}`}>{service.navigationLabel}<ArrowUpRightIcon className="size-4 shrink-0" /></Link></li>)}</ul>
+          <h2 id="service-types-title" className="section-title mb-8">Состав работ по направлениям</h2>
+          <div className="scope-grid" data-count={navigationServices.length}>
+            {navigationServices.map((service) => {
+              const content = serviceContent[service.slug];
+              const detailServices = services.filter((item) => serviceContent[item.slug].parentSlug === service.slug);
+
+              return (
+                <article key={service.slug} className="scope-card">
+                  <h3 className="text-xl font-semibold tracking-tight text-primary">
+                    <Link href={`/${service.slug}`} className="hover:text-accent">{service.navigationLabel}</Link>
+                  </h3>
+                  <ul className="detail-list mt-5">
+                    {content.scope.map((section) => <li key={section.title}>{section.title}</li>)}
+                  </ul>
+                  {detailServices.length > 0 && (
+                    <div className="mt-6 border-t border-border pt-5">
+                      <p className="mb-3 text-sm font-semibold text-primary">Подробнее об услугах</p>
+                      <ul className="grid gap-2 text-sm text-accent">
+                        {detailServices.map((item) => (
+                          <li key={item.slug}><Link href={`/${item.slug}`} className="inline-flex min-h-11 items-center py-2 underline underline-offset-4 hover:text-accent-hover">{item.navigationLabel}</Link></li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
         </Container>
       </section>
       <HomeFeedback />

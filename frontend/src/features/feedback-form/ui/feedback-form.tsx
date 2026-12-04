@@ -116,7 +116,7 @@ export function FeedbackForm() {
         </div>
 
         <div className="field sm:col-span-2">
-          <label htmlFor={`${id}-email`} className="field-label">Email <span className="font-normal text-muted">— необязательно</span></label>
+          <label htmlFor={`${id}-email`} className="field-label">Email</label>
           <input id={`${id}-email`} name="email" type="email" autoComplete="email" maxLength={120} placeholder="name@company.ru" className="field-input" {...describedBy("email")} />
           <FieldError id={`${id}-email-error`} message={errors.email} />
         </div>
