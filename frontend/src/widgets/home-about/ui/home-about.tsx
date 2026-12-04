@@ -56,9 +56,9 @@ export function HomeAbout() {
               id="about-title"
               className="text-3xl leading-[1.12] font-semibold tracking-[-0.035em] text-primary sm:text-4xl lg:text-[46px] xl:text-[50px]"
             >
-              Инженерные системы
+              Промышленные системы
               <br />
-              <span className="text-accent">с опорой на опыт</span>
+              <span className="text-accent">и оборудование</span>
             </h2>
             <p className="mt-5 text-lg font-semibold tracking-tight text-primary sm:mt-6">
               {company.name}

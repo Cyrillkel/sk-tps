@@ -44,7 +44,7 @@ export function HomeProcess() {
             </h2>
           </div>
           <p className="max-w-lg text-sm leading-relaxed text-service-muted sm:text-base">
-            Каждый шаг согласуем с заказчиком заранее — вы знаете, что происходит на объекте и сколько это стоит.
+            Каждый шаг согласуем с заказчиком заранее. Вы знаете, что происходит на объекте и сколько это стоит.
           </p>
         </div>
 
@@ -68,7 +68,7 @@ export function HomeProcess() {
         </ol>
 
         <div className="mt-10 flex flex-col items-start gap-4 border-t border-service-border pt-6 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:pt-8">
-          <p className="text-sm leading-relaxed text-service-muted sm:text-base">Первый шаг — заявка. Ответим и проконсультируем.</p>
+          <p className="text-sm leading-relaxed text-service-muted sm:text-base">Начните с заявки. Ответим и проконсультируем.</p>
           <Link href="#feedback" className="button-brand min-h-12 shrink-0 gap-7 px-6 text-sm sm:min-h-14 sm:px-7">
             Оставить заявку
             <ArrowUpRightIcon className="size-5" />

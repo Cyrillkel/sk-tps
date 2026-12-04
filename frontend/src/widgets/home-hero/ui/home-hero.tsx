@@ -9,12 +9,13 @@ import { ArrowRightIcon, Container } from "@/shared/ui";
 type HomeHeroProps = {
   title?: string;
   description?: string;
+  terms?: string;
   location?: string;
   actionHref?: string;
   breadcrumbs?: ReactNode;
 };
 
-export function HomeHero({ title, description, location, actionHref = "/contacts", breadcrumbs }: HomeHeroProps = {}) {
+export function HomeHero({ title, description, terms, location, actionHref = "/contacts", breadcrumbs }: HomeHeroProps = {}) {
   return (
     <section className="home-hero" aria-labelledby="hero-title">
       <div className="hero-photo" aria-hidden="true">
@@ -53,6 +54,7 @@ export function HomeHero({ title, description, location, actionHref = "/contacts
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-hero-muted sm:mt-6 sm:text-lg">
               {description ?? "Инженерные сети предприятий и коммерческих объектов. От нового монтажа до ремонта и сервисного обслуживания."}
             </p>
+            {terms && <p className="mt-4 max-w-2xl text-sm leading-relaxed text-hero-muted sm:text-base">{terms}</p>}
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-8 sm:gap-y-5">
               <Link
                 href={actionHref}

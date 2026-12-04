@@ -2,7 +2,7 @@ export const workProcess = [
   {
     id: "request",
     title: "Заявка",
-    description: "Оставьте заявку — мы свяжемся с вами и проконсультируем.",
+    description: "Оставьте заявку. Мы свяжемся с вами и проконсультируем.",
   },
   {
     id: "site-visit",

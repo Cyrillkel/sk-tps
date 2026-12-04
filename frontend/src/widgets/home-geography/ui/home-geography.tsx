@@ -38,7 +38,7 @@ export function HomeGeography({ currentCitySlug }: { currentCitySlug?: string } 
           ))}
         </div>
         <div className="mt-7 flex flex-col items-start gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between sm:pr-20">
-          <p className="max-w-xl text-sm leading-relaxed text-muted">Вашего города нет в списке? Расскажите об объекте — уточним возможность и условия выезда.</p>
+          <p className="max-w-xl text-sm leading-relaxed text-muted">Вашего города нет в списке? Расскажите об объекте. Уточним возможность и условия выезда.</p>
           <a href="#feedback" className="inline-flex min-h-11 shrink-0 items-center gap-3 text-sm font-semibold text-accent hover:text-accent-hover">Обсудить объект <ArrowUpRightIcon className="size-4" /></a>
         </div>
       </Container>
