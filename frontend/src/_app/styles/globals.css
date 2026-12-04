@@ -70,7 +70,7 @@
   .detail-section-heading, .geography-heading { display: grid; gap: 24px; margin-bottom: 32px; }
   .scope-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
   /* Keep these groups in rows of up to three cards. */
-  .scope-grid[data-count="5"], .scope-grid[data-count="6"], .scope-grid[data-count="9"] { grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 260px), calc((100% - 32px) / 3)), 1fr)); }
+  .scope-grid[data-count="5"], .scope-grid[data-count="6"], .scope-grid[data-count="9"], .scope-grid[data-count="12"] { grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 260px), calc((100% - 32px) / 3)), 1fr)); }
   .scope-card { padding: 24px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); }
   .detail-list { display: grid; gap: 12px; color: var(--color-muted); font-size: 14px; line-height: 1.7; }
   .detail-list li { position: relative; padding-left: 16px; }
