@@ -4,22 +4,30 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 
 import { company } from "@/entities/company";
-import { yandexMetrikaId } from "@/shared/config";
+import { googleTagManagerId, yandexMetrikaId } from "@/shared/config";
 
 import { getConsent, getServerConsent, setConsent, subscribeConsent } from "../model/consent-store";
+import { GoogleTagManager } from "./google-tag-manager";
 import { YandexMetrika } from "./yandex-metrika";
 
 export function CookieConsent() {
   const consent = useSyncExternalStore(subscribeConsent, getConsent, getServerConsent);
 
-  if (consent === "all") return yandexMetrikaId ? <YandexMetrika id={yandexMetrikaId} /> : null;
+  if (consent === "all") {
+    return (
+      <>
+        {yandexMetrikaId ? <YandexMetrika id={yandexMetrikaId} /> : null}
+        {googleTagManagerId ? <GoogleTagManager id={googleTagManagerId} /> : null}
+      </>
+    );
+  }
   if (consent !== "unset") return null;
 
   return (
     <section aria-label="Использование файлов cookie" className="cookie-consent">
       <p className="text-sm leading-relaxed text-muted">
-        Сайт использует файлы cookie: необходимые — для работы сайта и сервисов Яндекса, аналитические (Яндекс Метрика) — только с
-        вашего согласия. Подробнее — в{" "}
+        Сайт использует файлы cookie: необходимые для работы сайта и сервисов Яндекса, аналитические (Яндекс Метрика и Google)
+        только с вашего согласия. Подробнее в{" "}
         <Link href={company.privacyPolicyUrl} className="font-medium text-accent underline underline-offset-2 hover:text-accent-hover">
           политике обработки персональных данных
         </Link>

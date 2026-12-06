@@ -1,3 +1,5 @@
+import { isGoogleTagManagerRunning } from "./google-tag-manager";
+
 export type Consent = "all" | "necessary";
 /** "pending" is the server snapshot: nothing renders until the browser reads the stored choice. */
 export type ConsentState = Consent | "unset" | "pending";
@@ -34,10 +36,10 @@ function writeConsent(value: Consent | null) {
 }
 
 export function setConsent(value: Consent) {
-  const metrikaIsRunning = typeof window.ym === "function";
+  const analyticsIsRunning = typeof window.ym === "function" || isGoogleTagManagerRunning();
   writeConsent(value);
-  // A loaded Metrika tag cannot be unloaded; a reload starts the page without it.
-  if (value === "necessary" && metrikaIsRunning) window.location.reload();
+  // Loaded analytics scripts cannot be unloaded; a reload starts the page without them.
+  if (value === "necessary" && analyticsIsRunning) window.location.reload();
 }
 
 /** Shows the banner again so the visitor can change or withdraw consent. */
