@@ -24,7 +24,7 @@ export async function generateProjectMetadata({ params }: ProjectPageProps): Pro
   const { slug } = await params;
   const project = findProject(slug);
   if (!project) notFound();
-  return pageMetadata({ title: project.title, description: `${project.title}. Фотографии выполненных работ компании «Техпромстрой».`, path: `/${project.slug}/`, image: projectCover(project).src });
+  return pageMetadata({ title: project.seo.title, description: project.seo.description, path: `/${project.slug}/`, image: projectCover(project).src, absoluteTitle: true });
 }
 
 export async function ProjectPage({ params }: ProjectPageProps) {

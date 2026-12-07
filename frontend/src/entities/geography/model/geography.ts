@@ -68,7 +68,7 @@ export function findCity(slug: string) {
 /** City-specific copy and optional, verified local projects. */
 export type CityLandingContent = {
   citySlug: string;
-  status: "draft" | "published";
+  status: "draft" | "published" | "redirected";
   title: string;
   heading: string;
   description: string;

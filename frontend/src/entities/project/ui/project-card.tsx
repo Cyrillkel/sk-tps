@@ -16,7 +16,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="p-5 sm:p-6">
           <p className="text-[11px] font-semibold tracking-[0.1em] text-accent uppercase">{projectCategoryLabels[project.category]}</p>
           <h3 className="mt-3 text-lg leading-snug font-semibold tracking-tight text-primary group-hover:text-accent sm:text-xl">{project.title}</h3>
-          <p className="mt-5 text-xs font-medium text-muted">Смотреть фотографии</p>
+          <p className="mt-5 text-xs font-medium text-muted">Задача, работы и фотографии</p>
         </div>
       </Link>
     </article>

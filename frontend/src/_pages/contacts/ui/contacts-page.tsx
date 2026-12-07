@@ -98,6 +98,9 @@ export function ContactsPage() {
               <div><dt>Компания</dt><dd>{company.legalName}</dd></div>
               <div><dt>ИНН</dt><dd>{company.inn}</dd></div>
             </dl>
+            <Link href="/rekvizity/" className={styles.mapLink}>
+              Реквизиты компании <ArrowUpRightIcon className="size-4 shrink-0" />
+            </Link>
           </div>
           <div className={styles.map}>
             <iframe src={company.yandexMaps.mapWidget} title="СК Техпромстрой на Яндекс Картах" loading="lazy" className={styles.mapFrame} />

@@ -11,7 +11,7 @@ export type PortfolioEntry = {
   category: "engineering" | "construction" | "renovation";
   /** First line of the client's description: what the job was. */
   description: string;
-  /** "Выполнили …" lines from the client's description. */
+  /** Completed works and measurements supplied by the client. */
   works: readonly string[];
   serviceSlugs: readonly string[];
   /** Original file name in `portfolio-sources/<slug>/` used as the card cover. */
@@ -26,9 +26,9 @@ export const portfolioEntries: readonly PortfolioEntry[] = [
     category: "engineering",
     description: "Выполнили ремонт системы холодного водоснабжения: горизонтально расположенного трубопровода («лежака») и вводного узла хирургического корпуса.",
     works: [
-      "Выполнили замену, покраску и изоляцию трубопровода Ду 76 мм — 180 м.",
-      "Выполнили замену запорной арматуры и врезку в действующие стояки от Ду 15 мм до Ду 50 мм — 42 шт.",
-      "Выполнили замену узла учёта.",
+      "Замена, покраска и изоляция трубопровода Ду 76 мм: 180 м.",
+      "Замена запорной арматуры и врезка в действующие стояки от Ду 15 мм до Ду 50 мм: 42 шт.",
+      "Замена узла учёта.",
     ],
     serviceSlugs: ["promyshlennye-sistemy", "vodosnabzhenie"],
     cover: "photo_2026-11-15_08-56-55.jpg",
@@ -39,10 +39,10 @@ export const portfolioEntries: readonly PortfolioEntry[] = [
     category: "engineering",
     description: "Выполнение работ по прокладке кабельной линии 0,4 кВ от ДГУ до щита АВР.",
     works: [
-      "Выполнили прокладку ПНД-трубы 225 мм методом ГНБ — 72 м.п.",
-      "Выполнили прокладку ПНД-трубы 110 мм методом ГНБ — 36 м.п.",
-      "Выполнили протяжку кабеля АПвБбШп(г)-1 4×400 (алюминий, сшитый полиэтилен, броня, гибкий).",
-      "Выполнили подключение в щитовой и в ДГУ.",
+      "Прокладка ПНД-трубы 225 мм методом ГНБ: 72 м.п.",
+      "Прокладка ПНД-трубы 110 мм методом ГНБ: 36 м.п.",
+      "Протяжка кабеля АПвБбШп(г)-1 4×400.",
+      "Подключение в щитовой и в ДГУ.",
     ],
     serviceSlugs: ["elektromontazh"],
     cover: "photo_2026-11-13_23-05-56.jpg",

@@ -25,6 +25,7 @@ class Page(HTMLParser):
         self.h1_text = ""
         self.in_h1 = False
         self.images = []
+        self.image_alts = {}
         self.links = []
         self.canonicals = []
         self.descriptions = []
@@ -49,6 +50,7 @@ class Page(HTMLParser):
             self.in_h1 = True
         elif tag == "img":
             self.images.append(attrs.get("src", ""))
+            self.image_alts[attrs.get("src", "")] = attrs.get("alt", "")
             if attrs.get("srcset"):
                 self.image_sources.extend(item.strip().split()[0] for item in attrs["srcset"].split(","))
         elif tag == "source" and attrs.get("srcset"):
@@ -158,13 +160,27 @@ def verify_build(projects, service_slugs):
     listed_cities = re.findall(r'\{ slug: "([^"]+)", name: "[^"]+", inCity:', geography_source)
     city_records = []
     for source in sorted((ROOT / "frontend/src/entities/geography/model").glob("city-content-*.ts")):
-        city_records.extend(re.findall(r'citySlug: "([^"]+)",\s*status: "(published|draft)"', source.read_text()))
+        city_records.extend(re.findall(r'citySlug: "([^"]+)",\s*status: "(published|draft|redirected)"', source.read_text()))
     require(len(city_records) == len(listed_cities) == 28, "Missing city content")
     require(len({slug for slug, _ in city_records}) == len(city_records), "Duplicate city content")
     require({slug for slug, _ in city_records} == set(listed_cities), "City content differs from work geography")
     city_slugs = [slug for slug, status in city_records if status == "published"]
+    require(set(city_slugs) == {"obninsk", "kaluga", "maloyaroslavets", "borovsk", "balabanovo", "zhukov"}, "Only the six retained cities may be published")
     city_paths = [f"/uslugi-{slug}/" for slug in city_slugs]
-    paths = ["/", "/seti/", "/proekty/", "/contacts/", "/soglasie/"]
+    redirected_city_paths = {f"/uslugi-{slug}/" for slug, status in city_records if status == "redirected"}
+    require(redirected_city_paths == {f"/uslugi-{slug}/" for slug in listed_cities} - set(city_paths), "Every retired city must have redirected status")
+    nginx = (ROOT / "deploy/nginx.conf").read_text()
+    redirect = re.search(r'if \(\$uri ~ (\S+)\)\s*\{\s*return 301 (\S+);\s*\}', nginx)
+    require(redirect is not None, "Missing permanent city redirects in Nginx")
+    require(redirect[2] == SITE_URL + "/uslugi-kaluga/$is_args$args", "Incorrect city redirect destination or lost query string")
+    require(nginx.index(redirect[0]) < nginx.index("if ($sk_tps_redirect)"), "City redirects must precede HTTP/www normalization")
+    redirect_pattern = re.compile(redirect[1])
+    for path in redirected_city_paths:
+        for variant in (path.rstrip("/"), path, path + "index.html"):
+            require(redirect_pattern.fullmatch(variant) is not None, f"Missing permanent redirect: {variant}")
+    for path in city_paths + ["/uslugi-unknown/", "/uslugi-tula-extra/", "/uslugi-tula/other/"]:
+        require(redirect_pattern.search(path) is None, f"City redirect captures a retained or unknown path: {path}")
+    paths = ["/", "/seti/", "/proekty/", "/contacts/", "/soglasie/", "/rekvizity/"]
     paths += [f"/{slug}/" for slug in service_slugs]
     paths += [f"/{project['slug']}/" for project in projects]
     paths += city_paths
@@ -180,6 +196,8 @@ def verify_build(projects, service_slugs):
         require(page.canonicals == [SITE_URL + path], f"Incorrect canonical: {path}")
         require(len(page.descriptions) == 1 and bool(page.descriptions[0].strip()), f"Missing description: {path}")
         require(not any(urlparse(link).path == "/goroda" or urlparse(link).path.startswith("/goroda/") for link in page.links), f"Old city URL linked from content: {path}")
+        linked_city_paths = {urlparse(link).path for link in page.links if urlparse(link).netloc in {"", "sk-tps.ru", "www.sk-tps.ru"} and urlparse(link).path.startswith("/uslugi-")}
+        require(linked_city_paths <= set(city_paths), f"Unpublished city URL linked from content: {path}")
         for image in page.images + page.image_sources:
             require(image.startswith("/"), f"Remote runtime image: {image}")
             require((output / urlparse(image).path.lstrip("/")).is_file(), f"Missing exported image: {image}")
@@ -204,9 +222,32 @@ def verify_build(projects, service_slugs):
                 require(link[1:] in page.ids, f"Broken page anchor {link}: {path}")
     print(f"PASS: {len(detail_paths)} detail pages include shared sections once and in order, without company or full services sections, with valid local anchors")
 
+    case_descriptions = []
+    case_photo_count = 0
     for project in projects:
         page = pages[f"/{project['slug']}/"]
         require({photo["preview"] for photo in project["photos"]} <= set(page.images), f"Gallery photos omitted from HTML: {project['slug']}")
+        if project.get("title"):
+            require(page.h1_text == project["title"], f"Original project H1 changed: {project['slug']}")
+        source = (output / project["slug"] / "index.html").read_text()
+        require(all(section in page.section_ids for section in ("project-task", "project-works", "project-photos")), f"Missing case content: {project['slug']}")
+        require(page.section_ids.index("project-task") < page.section_ids.index("project-works") < page.section_ids.index("project-photos"), f"Case content must precede its gallery: {project['slug']}")
+        task = re.search(r'<section[^>]+id="project-task".*?</section>', source, re.DOTALL)
+        works = re.search(r'<section[^>]+id="project-works".*?</section>', source, re.DOTALL)
+        gallery = re.search(r'<section[^>]+id="project-photos".*?</section>', source, re.DOTALL)
+        require(task is not None and len(re.findall(r'<p\b', task[0])) >= 2, f"Missing object-specific task paragraphs: {project['slug']}")
+        require(works is not None and re.search(r'<li\b', works[0]), f"Missing completed works: {project['slug']}")
+        require(gallery is not None, f"Missing project gallery: {project['slug']}")
+        gallery_alts = Page(gallery[0]).image_alts
+        for photo in project["photos"]:
+            alt = gallery_alts.get(photo["preview"], "").strip()
+            require(alt and not re.search(r'фото\s*\d|фотографи[яи]\s*\d', alt, re.IGNORECASE), f"Missing descriptive photo alt: {photo['preview']}")
+            case_photo_count += 1
+        require("Фотографии выполненных работ компании" not in page.descriptions[0], f"Generic project description: {project['slug']}")
+        require(not re.search(r'\[(?:объ[её]м|срок|метраж|город|материал|параметр)', page.descriptions[0], re.IGNORECASE), f"Unfilled case metadata: {project['slug']}")
+        case_descriptions.extend(page.descriptions)
+    require(len(set(case_descriptions)) == len(projects), "Duplicate project descriptions")
+    print(f"PASS: {len(projects)} cases with unique metadata, task and works before galleries, {case_photo_count} descriptive photo alts")
     require(all(f"/{project['slug']}/" in pages["/proekty/"].links or f"/{project['slug']}" in pages["/proekty/"].links for project in projects), "Project missing from portfolio")
 
     home_source = (output / "index.html").read_text()
@@ -231,13 +272,19 @@ def verify_build(projects, service_slugs):
     actual_city_paths = {f"/{path.name}/" for path in output.glob("uslugi-*") if path.is_dir()}
     require(actual_city_paths == set(city_paths), "Unexpected city routes were exported")
     print(f"PASS: {len(city_paths)} city pages with unique metadata, complete sections, local anchors and links from geography")
+    print(f"PASS: {len(redirected_city_paths)} retired city pages covered by 301 redirects and absent from exported pages and links")
 
     require(not any((output / "goroda").rglob("*.html")), "Removed /goroda/ pages were exported")
     require(not (output / "prochistka-kanalizacii").exists(), "Removed standalone sewer maintenance route was exported")
 
     sitemap = ET.parse(output / "sitemap.xml")
     urls = [element.text for element in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-    require(set(urls) == {SITE_URL + path for path in paths} and len(urls) == len(paths), "Sitemap differs from published pages")
+    sitemap_urls = {SITE_URL + path for path in paths if path != "/soglasie/"}
+    require(set(urls) == sitemap_urls and len(urls) == len(sitemap_urls), "Sitemap differs from indexable sitemap pages")
+    require("/rekvizity/" in pages["/contacts/"].links, "Company requisites are not linked from contacts")
+    robots = (output / "robots.txt").read_text()
+    require("Disallow: /wp-login.php" in robots.splitlines(), "WordPress login is not disallowed in robots.txt")
+    require(f"Sitemap: {SITE_URL}/sitemap.xml" in robots.splitlines(), "Missing sitemap reference in robots.txt")
     print(f"PASS: {len(paths)} static pages, unique titles, self canonicals, complete galleries and sitemap")
 
 
